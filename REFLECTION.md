@@ -33,3 +33,29 @@ Orders are read in two directions: a student needs all of their own orders acros
 The notes are stored in `orders/{orderId}`, inside the `items` array: every line is `{ itemId, name, price, qty, note }`. `placeOrders` writes them with `note: (note ?? '').trim()`, so an empty note is saved as an empty string. The Orders page reads it with this line:
 
 `{line.note && <p className="order-note">Note: {line.note}</p>}`
+
+# Week 7
+
+1. One rule from my `firestore.rules`, explained line by line
+
+```
+allow update: if signedIn()
+  && resource.data.studentUid == request.auth.uid
+  && resource.data.status == 'Received'
+  && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pickupTime']);
+```
+
+This is the student's own update on `orders/{orderId}`. `signedIn()` stops anyone who is not logged in. `resource.data.studentUid == request.auth.uid` compares the order as it is stored now with the uid of the person asking, so only the student who placed the order passes; another student fails here. `resource.data.status == 'Received'` stops the change once the shop has started (Preparing, Ready or Collected). The last line compares the new document with the stored one and allows the write only if `pickupTime` is the only field that changed, so a student cannot change the price, the items or their notes, or move the status themselves. If any line is false the write is denied. The vendor has a separate `allow update` that only lets the shop owner change `status`.
+
+2. Who can read and who can write each collection
+
+| Collection | Who reads | Who writes |
+|---|---|---|
+| `users/{uid}` | That user, and admins | The user creates their own profile with role `student` and may edit it without changing `role`; only an admin changes a role or deletes |
+| `vendors/{id}` | Everyone for approved shops; the owner and admins also see unapproved ones | A signed-in user may apply (own `ownerUid`, `approved: false`); the owner edits the shop but not `approved` or `ownerUid`; admins do anything |
+| `vendors/{id}/menu/{itemId}` | Everyone | Only the shop owner and admins |
+| `orders/{id}` | The student who placed it, the shop owner, and admins | Students create their own `Received` orders; the shop owner changes only `status`; the student changes only `pickupTime` or deletes, and only while `Received` |
+
+3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price?
+
+The React code runs in the student's own browser, so the student controls it. With F12 they can import Firestore and call `updateDoc` on `vendors/2413257-john-eats/menu/2413257-m1` directly, without ever seeing my dashboard. `RoleRoute` and hidden buttons only keep the screens tidy. What stops the change is the menu rule, `allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid)`, which Google checks on the server for every request, so the student gets `permission-denied` whichever way they send it.
