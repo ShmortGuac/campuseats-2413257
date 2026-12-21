@@ -165,3 +165,6 @@ a.card:hover { border-color: var(--green-light); }
 .skeleton-menu { height: 200px; }
 .skeleton-grid { margin-top: 1.5rem; }
 @keyframes pulse { 50% { opacity: 0.5; } }
+
+.order-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
+.order-actions input { width: auto; }

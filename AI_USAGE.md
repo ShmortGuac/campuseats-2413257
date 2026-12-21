@@ -38,3 +38,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: I was behind on the Firebase labs, so I asked Claude Code to do Lab 5 on my own Week 4 code: `src/firebase.js`, `AuthProvider` and `useAuth()`, the login and register pages with friendly error messages, `ProtectedRoute` for the cart and orders, Log in / Log out in the Header, and the Week 5 step of my personal feature (order notes: guests see "Log in to add notes").
 - What I kept, changed or rejected, and why: It kept my Week 4 structure (default exports, my `CartProvider` and order notes) and followed the lab sheet for the rest. My Firebase keys stay in `.env.local`, which `.gitignore` already covers through `*.local`.
 - One thing the AI got wrong and how I fixed it: Nothing broke in this step; lint and the production build passed before the commit.
+
+## Week 6
+- Tool(s): Claude Code
+- What I asked for: Lab 6 on my code: Firestore in `src/firebase.js`, a services layer (`src/services/vendors.js`, `src/services/orders.js`), the `/seed` page, live reads with `onSnapshot` for vendors, menus and my orders, orders written with `writeBatch` (one per vendor), change pickup time and cancel while the order is Received, and the Week 6 step of order notes (the note is saved inside each order line).
+- What I kept, changed or rejected, and why: It added a second shop of my own (John Drinks, ids starting with my matric) so I can test ordering from two vendors. It removed the Week 3 Playwright tests and their workflow, because they tested menus loaded from `vendors.json` and a cart without login, which no longer exist; the lint and build workflow stays, and Vitest tests come in Week 8.
+- One thing the AI got wrong and how I fixed it: Its first edit of `eslint.config.js` did nothing because the file has Windows line endings, so the Playwright block stayed in. It noticed when it printed the file and removed the block with a direct edit.
