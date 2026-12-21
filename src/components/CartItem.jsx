@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
 import { useAuth } from '../hooks/useAuth.js'
+import { MAX_NOTE_LENGTH } from '../features.js'
 
 function CartItem({ line }) {
   const { changeQty, changeNote, removeFromCart } = useCart()
@@ -26,6 +27,7 @@ function CartItem({ line }) {
           aria-label={`Note for ${item.name}`}
           placeholder="Note (e.g. no onions, extra spicy)"
           value={note ?? ''}
+          maxLength={MAX_NOTE_LENGTH}
           onChange={(e) => changeNote(item.id, e.target.value)}
         />
       ) : (

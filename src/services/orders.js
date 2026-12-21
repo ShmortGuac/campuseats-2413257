@@ -10,6 +10,7 @@ import {
   deleteDoc,
 } from 'firebase/firestore'
 import { db } from '../firebase.js'
+import { orderItemsFromLines } from '../features.js'
 
 export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
 
@@ -30,13 +31,7 @@ export async function placeOrders(user, cart, details) {
       vendorId,
       vendorName: lines[0].item.vendorName,
       vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
-      items: lines.map(({ item, qty, note }) => ({
-        itemId: item.id,
-        name: item.name,
-        price: item.price,
-        qty,
-        note: (note ?? '').trim(),
-      })),
+      items: orderItemsFromLines(lines),
       total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
       status: 'Received',
       createdAt: serverTimestamp(),
