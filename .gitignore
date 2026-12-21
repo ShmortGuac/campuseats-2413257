@@ -27,3 +27,6 @@ screenshots
 *.njsproj
 *.sln
 *.sw?
+
+# Firebase
+.firebase
