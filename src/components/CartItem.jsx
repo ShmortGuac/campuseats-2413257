@@ -1,7 +1,10 @@
+import { Link } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
+import { useAuth } from '../hooks/useAuth.js'
 
 function CartItem({ line }) {
   const { changeQty, changeNote, removeFromCart } = useCart()
+  const { user } = useAuth()
   const { item, qty, note } = line
 
   return (
@@ -17,13 +20,19 @@ function CartItem({ line }) {
       </div>
       <p className="line-total">RM {(item.price * qty).toFixed(2)}</p>
       <button type="button" className="link danger" onClick={() => removeFromCart(item.id)}>Remove</button>
-      <textarea
-        className="cart-note"
-        aria-label={`Note for ${item.name}`}
-        placeholder="Note (e.g. no onions, extra spicy)"
-        value={note}
-        onChange={(e) => changeNote(item.id, e.target.value)}
-      />
+      {user ? (
+        <textarea
+          className="cart-note"
+          aria-label={`Note for ${item.name}`}
+          placeholder="Note (e.g. no onions, extra spicy)"
+          value={note ?? ''}
+          onChange={(e) => changeNote(item.id, e.target.value)}
+        />
+      ) : (
+        <p className="cart-note muted">
+          <Link to="/login">Log in to add notes</Link>
+        </p>
+      )}
     </li>
   )
 }

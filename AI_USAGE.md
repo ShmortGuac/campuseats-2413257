@@ -32,3 +32,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Helped me with drafting the updated CI/CD workflow of github actions which included eslint to catch any syntactical errors and playwright for automated testing before fully commiting the push on github. It also helped in understanding the code better, as I am originally a VueJS dev and learning React had me stumped, so I asked to convert the codebase entirely into a Vue project (this one is separate) to understand it better. 
 - What I kept, changed or rejected, and why: - 
 - One thing the AI got wrong and how I fixed it: Claude Code did not got anything wrong, everything is working smoothly. Even the Vue code is impressively clean.
+
+## Week 5
+- Tool(s): Claude Code
+- What I asked for: I was behind on the Firebase labs, so I asked Claude Code to do Lab 5 on my own Week 4 code: `src/firebase.js`, `AuthProvider` and `useAuth()`, the login and register pages with friendly error messages, `ProtectedRoute` for the cart and orders, Log in / Log out in the Header, and the Week 5 step of my personal feature (order notes: guests see "Log in to add notes").
+- What I kept, changed or rejected, and why: It kept my Week 4 structure (default exports, my `CartProvider` and order notes) and followed the lab sheet for the rest. My Firebase keys stay in `.env.local`, which `.gitignore` already covers through `*.local`.
+- One thing the AI got wrong and how I fixed it: Nothing broke in this step; lint and the production build passed before the commit.
