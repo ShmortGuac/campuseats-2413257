@@ -59,3 +59,20 @@ This is the student's own update on `orders/{orderId}`. `signedIn()` stops anyon
 3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price?
 
 The React code runs in the student's own browser, so the student controls it. With F12 they can import Firestore and call `updateDoc` on `vendors/2413257-john-eats/menu/2413257-m1` directly, without ever seeing my dashboard. `RoleRoute` and hidden buttons only keep the screens tidy. What stops the change is the menu rule, `allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid)`, which Google checks on the server for every request, so the student gets `permission-denied` whichever way they send it.
+
+# Week 8
+
+1. My tests (`npm run test:run`, 13 tests in 4 files)
+
+- `validation.test.js` (3 tests): a valid checkout has no errors, an empty form reports name, mahallah and pickup time, and 23:15 is rejected. It would catch someone breaking `validateCheckout`, for example changing `'22:00'` so late orders get through.
+- `MenuItemCard.test.jsx` (3 tests): the card shows the name and `RM 12.00`, clicking Add to cart calls `onAdd` with the item, and a sold-out item has a disabled Sold out button. It would catch a wrong price format, a button that adds the wrong item, or a sold-out item that can still be ordered.
+- `ProtectedRoute.test.jsx` (3 tests, `useAuth` mocked so no real Firebase): a guest is sent to the login page, a signed-in user sees the page, and while `loading` is true it shows the loading skeleton and does not redirect. It would catch the cart or orders being open to guests, or a logged-in user being thrown to /login on refresh.
+- `features.test.js` (4 tests, my feature): a note is saved with its cart line and trimmed, a note of only spaces becomes empty, a missing note becomes empty, and a long note is cut to 200 characters. It would catch notes being lost when the order is built, or blank notes showing an empty "Note:" line.
+
+2. My deployment
+
+I ran `npm run build`, then `firebase deploy --only firestore:rules,hosting`, which uploaded the 9 files in `dist` and released my rules in the same step. `firebase.json` has `"public": "dist"` and a rewrite from `**` to `/index.html`. My live URL is https://campuseats-ee044.web.app. I did not hit a 404 on refresh because the rewrite was in `firebase.json` before the first deploy; I checked that `/orders`, `/vendor/2413257-john-eats` and `/admin` all return the app when opened directly.
+
+3. One decision from Weeks 5-8 I would make differently
+
+The cart is still saved in one localStorage key, `campuseats-cart`, for the whole browser, not per user. If I log out and a friend logs in on the same laptop, they see my cart and my notes. Now that every user has a uid, I would save it as `campuseats-cart-<uid>` (or in `users/{uid}` in Firestore) and clear it on Log out, so a cart always belongs to one account.
